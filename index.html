@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours Symfony - Guide Complet</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fab fa-symfony"></i> Cours Symfony - Guide Complet</h1>
+            <p>Un guide pratique pour maîtriser le framework Symfony</p>
+        </header>
+
+        <nav class="table-of-contents">
+            <div class="toc-header">
+                <h2><i class="fas fa-list"></i> Table des matières</h2>
+                <div class="theme-switcher">
+                    <button id="light-theme-btn" class="theme-btn active" title="Thème clair">
+                        <i class="fas fa-sun"></i>
+                    </button>
+                    <button id="dark-theme-btn" class="theme-btn" title="Thème sombre">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="toc" class="toc-groups">
+                <!-- GROUPE I : SETUP & CONFIGURATION -->
+                <div class="toc-group">
+                    <h3 class="toc-group-title"><i class="fas fa-cog"></i> Setup & Configuration</h3>
+                    <ul class="toc-group-items">
+                        <li><a href="#nouveau-projet" data-section="nouveau-projet">1. Nouveau projet</a></li>
+                        <li><a href="#serveur" data-section="serveur">2. Lancement du serveur</a></li>
+                        <li><a href="#apache" data-section="apache">3. Configuration Apache</a></li>
+                        <li><a href="#bootstrap" data-section="bootstrap">4. Bootstrap</a></li>
+                    </ul>
+                </div>
+
+                <!-- GROUPE II : DÉVELOPPEMENT DE BASE -->
+                <div class="toc-group">
+                    <h3 class="toc-group-title"><i class="fas fa-code"></i> Développement de base</h3>
+                    <ul class="toc-group-items">
+                        <li><a href="#controller" data-section="controller">5. Création d'un controller</a></li>
+                        <li><a href="#entite-bdd" data-section="entite-bdd">6. Entité BDD et Doctrine</a></li>
+                        <li><a href="#fixtures" data-section="fixtures">7. Les fixtures</a></li>
+                        <li><a href="#fakers" data-section="fakers">8. Les fakers</a></li>
+                    </ul>
+                </div>
+
+                <!-- GROUPE III : GESTION DES DONNÉES -->
+                <div class="toc-group">
+                    <h3 class="toc-group-title"><i class="fas fa-database"></i> Gestion des données</h3>
+                    <ul class="toc-group-items">
+                        <li><a href="#repository" data-section="repository">9. Les repository</a></li>
+                        <li><a href="#requetes" data-section="requetes">10. Requêtes personnalisées</a></li>
+                    </ul>
+                </div>
+
+                <!-- GROUPE IV : FORMULAIRES -->
+                <div class="toc-group">
+                    <h3 class="toc-group-title"><i class="fas fa-edit"></i> Formulaires</h3>
+                    <ul class="toc-group-items">
+                        <li><a href="#form-creation" data-section="form-creation">11. Création de formulaires</a></li>
+                        <li><a href="#form-display" data-section="form-display">12. Affichage et rendu</a></li>
+                        <li><a href="#form-processing" data-section="form-processing">13. Traitement des données</a></li>
+                        <li><a href="#form-validation" data-section="form-validation">14. Validation et messages</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main class="content">
+            <section id="nouveau-projet" class="section">
+                <h2><i class="fas fa-plus-circle"></i> 1. Nouveau projet</h2>
+                <div class="section-content">
+                    <p>Pour créer un nouveau projet Symfony :</p>
+                    <ol>
+                        <li>Copier <code>symfony-cli.exe</code> dans le répertoire <code>Wamp/bin/php/PHPversion/</code></li>
+                        <li>Pour créer le répertoire "nomProjet" dans le répertoire racine voulu :</li>
+                    </ol>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre><code>symfony new nomProjet --version="6.4.*" --webapp</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="serveur" class="section">
+                <h2><i class="fas fa-server"></i> 2. Lancement du serveur</h2>
+                <div class="section-content">
+                    <p>Pour lancer le serveur de développement :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre><code>symfony serve</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="apache" class="section">
+                <h2><i class="fas fa-globe"></i> 3. Configuration Apache</h2>
+                <div class="section-content">
+                    <p>Si Apache est utilisé, pour que le serveur d'Apache fasse la liaison avec Symfony via .htaccess :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre><code>symfony composer req symfony/apache-pack</code></pre>
+                    </div>
+                    <div class="info-box">
+                        <p><strong>URLs fonctionnelles :</strong></p>
+                        <ul>
+                            <li><code>localhost:8000/-route</code> (fonctionne de base)</li>
+                            <li><code>localhost:8000/demo/public/public/test</code> (fonctionne grâce au .htaccess)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="bootstrap" class="section">
+                <h2><i class="fab fa-bootstrap"></i> 4. Bootstrap</h2>
+                <div class="section-content">
+                    <p>Pour ajouter Bootstrap à votre projet :</p>
+                    <ol>
+                        <li>Ajouter Bootstrap en asset :</li>
+                    </ol>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre><code>symfony console importmap:require bootstrap</code></pre>
+                    </div>
+                    <ol start="2">
+                        <li>Puis ajouter dans <code>app.js</code> :</li>
+                    </ol>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>JavaScript</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-javascript">import 'bootstrap';
+import 'bootstrap/dist/css/bootstrap.min.css';</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="controller" class="section">
+                <h2><i class="fas fa-cogs"></i> 5. Création d'un controller</h2>
+                <div class="section-content">
+                    <p>Pour créer un controller nommé "nomController" :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre><code>symfony console make:controller nom</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="entite-bdd" class="section">
+                <h2><i class="fas fa-database"></i> 6. Entité BDD et Doctrine</h2>
+                <div class="section-content">
+                    <h3>Configuration de l'accès à la BDD</h3>
+                    <ul>
+                        <li>Dans le <code>.env</code>, chercher <code>DATABASE_URL</code> et modifier</li>
+                        <li>Faire une copie du <code>.env</code> → <code>.env.local</code></li>
+                    </ul>
+
+                    <h3>Créer une base de données</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre><code>symfony console doctrine:database:create</code></pre>
+                    </div>
+                    
+                    <p><strong>Ou en version raccourcie :</strong></p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre><code>symfony console d:d:c</code></pre>
+                    </div>
+
+                    <h3>Créer les entités</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre><code>symfony console make:entity *nom*</code></pre>
+                    </div>
+                    <p>Cliquer sur non, puis faire les attributs et leur type. Vérifier les fichiers créés, puis commande suivante pour migrer vers la base.</p>
+
+                    <h3>Copier les entités dans la base</h3>
+                    <p>Générer le fichier de migration :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre><code>symfony console make:migration</code></pre>
+                    </div>
+                    
+                    <p>Puis exécuter la migration :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre><code>symfony console doctrine:migration:migrate</code></pre>
+                    </div>
+
+                    <h3>Modification d'une entité</h3>
+                    <p>Ajouter sur un attribut :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">(options: ['default' => false])</code></pre>
+                    </div>
+
+                    <p>Puis faire son constructeur :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">public function __construct()
+{
+    $this->published = false;
+}</code></pre>
+                    </div>
+
+                    <h3>Dans le controller</h3>
+                    <p>Faire une instance et peupler les attributs :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">$course = new Course();
+$course->setName("Symfony");
+$course->setPublished(true);
+$course->setContent("Le développement Web côté serveur avec Symfony");
+$course->setDuration(10);
+$course->setDateCreated(new \DateTimeImmutable("now"));</code></pre>
+                    </div>
+
+                    <p>Ajouter en paramètre de méthode (injection de dépendance) :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">EntityManagerInterface $em</code></pre>
+                    </div>
+
+                    <p>Puis ajouter avant le return :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">$em->persist($course);
+$em->flush();</code></pre>
+                    </div>
+
+                    <h3>Exemple complet</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">#[Route('/demo', name: 'demo', methods: ['GET'])]
+public function demo(EntityManagerInterface $em): Response
+{
+    $course = new Course();
+    $course->setName("Symfony");
+    $course->setPublished(true);
+    $course->setContent("Le développement Web côté serveur avec Symfony");
+    $course->setDuration(10);
+    $course->setDateCreated(new \DateTimeImmutable("now"));
+
+    $em->persist($course);
+    $em->flush();
+
+    return $this->render('course/list.html.twig');
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="fixtures" class="section">
+                <h2><i class="fas fa-wrench"></i> 7. Les fixtures (jeu de données de test)</h2>
+                <div class="section-content">
+                    <h3>Installation</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre><code>symfony composer req orm-fixtures</code></pre>
+                    </div>
+
+                    <h3>Configuration</h3>
+                    <p>Dans <code>src/DataFixtures/AppFixtures</code>, renommer la classe et le nom de fichier. Créer dedans des fausses données :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">class CourseFixtures extends Fixture
+{
+    public function load(ObjectManager $manager): void
+    {
+        $course = new Course();
+        $course->setName("Symfony");
+        $course->setPublished(true);
+        $course->setDateCreated(new \DateTimeImmutable());
+        $course->setContent("Le dev côté serveur avec Symfony");
+        $course->setDuration(10);
+
+        $manager->persist($course);
+
+        $course = new Course();
+        $course->setName("PHP");
+        $course->setPublished(true);
+        $course->setDateCreated(new \DateTimeImmutable());
+        $course->setContent("Le dev côté serveur en PHP");
+        $course->setDuration(10);
+
+        $manager->persist($course);
+
+        for ($i = 0; $i < 30; $i++) {
+            $course = new Course();
+            $course->setName("Course $i");
+            $course->setPublished(true);
+            $course->setDateCreated(new \DateTimeImmutable());
+            $course->setContent("Contenu du course $i");
+            $course->setDuration(10);
+
+            $manager->persist($course);
+        }
+
+        $manager->flush();
+    }
+}</code></pre>
+                    </div>
+
+                    <h3>Exécution</h3>
+                    <div class="warning-box">
+                        <p><strong>⚠️ Attention :</strong> Cela remplace les données de la base</p>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre><code>symfony console doctrine:fixtures:load</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="fakers" class="section">
+                <h2><i class="fas fa-magic"></i> 8. Les fakers (Génère de fausses données)</h2>
+                <div class="section-content">
+                    <h3>Installation</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre><code>symfony composer req fakerphp/faker</code></pre>
+                    </div>
+
+                    <h3>Utilisation</h3>
+                    <p>Ajouter dans le fichier fixtures, entre la boucle for et le flush précédent :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">$faker = \Faker\Factory::create('fr_FR');
+for ($i = 0; $i < 30; $i++) {
+    $course = new Course();
+    $course->setName($faker->word());
+    $course->setPublished($faker->boolean());
+    $date = $faker->dateTimeBetween('-30 days', '-1 days');
+    $course->setDateCreated(\DateTimeImmutable::createFromMutable($date));
+    $course->setContent($faker->realText);
+    $course->setDuration($faker->numberBetween(1, 10));
+
+    $manager->persist($course);
+}</code></pre>
+                    </div>
+
+                    <h3>Ré-exécution</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre><code>symfony console doctrine:fixtures:load</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="repository" class="section">
+                <h2><i class="fas fa-folder-open"></i> 9. Les repository</h2>
+                <div class="section-content">
+                    <h3>Dans le contrôleur</h3>
+                    <p>Ajouter en paramètre de méthode (ex: méthode "list") :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">CourseRepository $courseRepository</code></pre>
+                    </div>
+
+                    <p>Et chercher la requête dans la méthode :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">$courses = $courseRepository->findAll();</code></pre>
+                    </div>
+
+                    <p>Et renvoyer le tableau :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">return $this->render('course/list.html.twig', [
+    'courses' => $courses
+]);</code></pre>
+                    </div>
+
+                    <h3>Exemple complet de la méthode list</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">#[Route('/', name: 'list', methods: ['GET'])]
+public function list(CourseRepository $courseRepository): Response
+{
+    $courses = $courseRepository->findAll();
+    return $this->render('course/list.html.twig', [
+        'courses' => $courses
+    ]);
+}</code></pre>
+                    </div>
+
+                    <h3>Template Twig correspondant</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Twig</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-twig">{% block body %}
+    &lt;h1&gt;Liste des cours&lt;/h1&gt;
+
+    {# Afficher la liste des cours #}
+    &lt;table&gt;
+        &lt;thead&gt;
+            &lt;th scope="col"&gt;Titre&lt;/th&gt;
+            &lt;th scope="col"&gt;Durée&lt;/th&gt;
+            &lt;th scope="col"&gt;Date de création&lt;/th&gt;
+            &lt;th scope="col"&gt;Publié&lt;/th&gt;
+            &lt;th scope="col"&gt;Action&lt;/th&gt;
+        &lt;/thead&gt;
+
+        &lt;tbody&gt;
+            {% for c in courses %}
+            &lt;tr&gt;
+                &lt;td&gt;&#123;&#123; c.name &#125;&#125;&lt;/td&gt;
+                &lt;td&gt;&#123;&#123; c.duration &#125;&#125;&lt;/td&gt;
+                &lt;td&gt;&#123;&#123; c.dateCreated | date('d/m/Y')&#125;&#125;&lt;/td&gt;
+                &lt;td&gt;&#123;&#123; c.published ? 'X' : ''&#125;&#125;&lt;/td&gt;
+                &lt;td&gt;
+                    &lt;a href="&#123;&#123; path('course_show', {'id': c.id}) &#125;&#125;"&gt;
+                    Détail
+                    &lt;/a&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            {% endfor %}
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+{% endblock %}</code></pre>
+                    </div>
+
+                    <h3>Méthode show</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">#[Route('/{id}', name: 'show', requirements: ['id'=>'\d+'], methods: ['GET'])]
+public function show(int $id, CourseRepository $courseRepository): Response
+{
+    $course = $courseRepository->find($id);
+
+    return $this->render('course/show.html.twig', [
+        'course' => $course
+    ]);
+}</code></pre>
+                    </div>
+
+                    <h3>Template show.html.twig</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Twig</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-twig">{% extends 'base.html.twig' %}
+
+{% block body %}
+    &lt;h1&gt;&#123;&#123; course.name &#125;&#125;&lt;/h1&gt;
+    {# Afficher les infos du cours #}
+    &lt;p&gt;&#123;&#123; course.content &#125;&#125;&lt;/p&gt;
+    &lt;p&gt;Durée : &#123;&#123; course.duration &#125;&#125;&lt;/p&gt;
+    &lt;p&gt;Date de création : &#123;&#123; course.dateCreated |date('d/m/Y') &#125;&#125;&lt;/p&gt;
+    &lt;p&gt;Publié : &#123;&#123; course.published ? 'Oui' : 'Non' &#125;&#125;&lt;/p&gt;
+{% endblock %}
+
+{% block title %}
+    &#123;&#123; parent() &#125;&#125; | &#123;&#123; course.name &#125;&#125;
+{% endblock %}</code></pre>
+                    </div>
+
+                    <h3>Gestion des exceptions</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">#[Route('/{id}', name: 'show', requirements: ['id'=>'\d+'], methods: ['GET'])]
+public function show(int $id, CourseRepository $courseRepository): Response
+{
+    $course = $courseRepository->find($id);
+
+    if(!$course){
+        throw $this->createNotFoundException('Le cours n\'existe pas');
+    }
+
+    return $this->render('course/show.html.twig', [
+        'course' => $course
+    ]);
+}</code></pre>
+                    </div>
+
+                    <h3>Symfony gère automatiquement les exceptions</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">#[Route('/{id}', name: 'show', requirements: ['id'=>'\d+'], methods: ['GET'])]
+public function show(Course $course, CourseRepository $courseRepository): Response
+{
+    return $this->render('course/show.html.twig', [
+        'course' => $course
+    ]);
+}</code></pre>
+                    </div>
+
+                    <h3>Filtrer l'affichage</h3>
+                    <p>Exemple pour trier par ordre descendant, publiés, les 5 premiers :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">#[Route('/', name: 'list', methods: ['GET'])]
+public function list(CourseRepository $courseRepository): Response
+{
+    $courses = $courseRepository->findBy(['published' => true], ['name' => 'DESC'], 5);
+
+    return $this->render('course/list.html.twig', [
+        'courses' => $courses
+    ]);
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="requetes" class="section">
+                <h2><i class="fas fa-search"></i> 10. Requêtes personnalisées</h2>
+                <div class="section-content">
+                    <p>Aller dans le repository (ex: CourseRepository), pour faire des requêtes à la main.</p>
+
+                    <h3>En DQL (sous le constructeur)</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">public function findByDuration(): array
+{
+    $entityManager = $this->getEntityManager();
+    $dql = "SELECT c FROM App\Entity\Course c 
+              WHERE c.duration > 2
+              ORDER BY c.dateCreated DESC";
+    $query = $entityManager->createQuery($dql);
+
+    return $query->getResult();
+}</code></pre>
+                    </div>
+
+                    <p>Et modifier le controller :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">#[Route('/', name: 'list', methods: ['GET'])]
+public function list(CourseRepository $courseRepository): Response
+{
+    $courses = $courseRepository->findByDuration();
+
+    return $this->render('course/list.html.twig', [
+        'courses' => $courses
+    ]);
+}</code></pre>
+                    </div>
+
+                    <h3>Durée dynamique</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">public function findByDuration(int $duration = 2): array
+{
+    $entityManager = $this->getEntityManager();
+    $dql = "SELECT c FROM App\Entity\Course c 
+            WHERE c.duration > :duration
+            ORDER BY c.dateCreated DESC";
+    $query = $entityManager->createQuery($dql);
+    $query->setParameter('duration', $duration);
+    $query->setMaxResults(5);
+    return $query->getResult();
+}</code></pre>
+                    </div>
+
+                    <p>Et entrer la durée dans le constructeur :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">#[Route('/', name: 'list', methods: ['GET'])]
+public function list(CourseRepository $courseRepository): Response
+{
+    $courses = $courseRepository->findByDuration(5);
+
+    return $this->render('course/list.html.twig', [
+        'courses' => $courses
+    ]);
+}</code></pre>
+                    </div>
+
+                    <h3>Équivalence DQL et Query Builder</h3>
+                    
+                    <h4>DQL :</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - DQL</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">$entityManager = $this->getEntityManager();
+$dql = "SELECT c FROM App\Entity\Course c 
+        WHERE c.duration > :duration
+        ORDER BY c.dateCreated DESC";
+$query = $entityManager->createQuery($dql);
+$query->setParameter('duration', $duration);
+$query->setMaxResults(5);
+return $query->getResult();</code></pre>
+                    </div>
+
+                    <h4>Query Builder :</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - Query Builder</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">$queryBuilder = $this->createQueryBuilder('c');
+$queryBuilder->andWhere('c.duration > :duration')
+    ->setParameter('duration', $duration)
+    ->orderBy('c.dateCreated', 'DESC')
+    ->setMaxResults(5);
+return $queryBuilder->getQuery()->getResult();</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="form-creation" class="section">
+                <h2><i class="fas fa-plus-circle"></i> 11. Création de formulaires</h2>
+                <div class="section-content">
+                    <h3>Étape 1 : Créer une classe de formulaire</h3>
+                    <p>Pour créer un formulaire, utilisez la commande suivante :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Terminal</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre><code>php bin/console make:form</code></pre>
+                    </div>
+                    <ul>
+                        <li>Indiquer le nom <code>CourseType</code> (suivi de Type)</li>
+                        <li>Lier à l'entité correspondante (ici Course)</li>
+                    </ul>
+
+                    <h3>Étape 2 : Instancier le formulaire avec données vides</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - Base du controller</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">$course = new Course();
+$form = $this->createForm(CourseType::class, $course);</code></pre>
+                    </div>
+
+                    <h3>Controller complet - Version basique</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - Controller create</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">#[Route('/create', name: 'create', methods: ['GET', 'POST'])]
+public function create(Request $request): Response
+{
+    // Step 1 : Instancier le formulaire avec données vides
+    // Param 1 : Quel est le formulaire
+    // Param 2 : la donnée par défaut dans le formulaire
+    $course = new Course();
+    $form = $this->createForm(CourseType::class, $course);
+
+    return $this->render('course/create.html.twig');
+}</code></pre>
+                    </div>
+
+                    <h3>Envoyer le formulaire dans une vue</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - Envoi vers la vue</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">//Attention, on note bien que le formulaire est envoyé dans le front
+return $this->render('course/create.html.twig', [
+    'courseForm' => $form->createView()
+]);</code></pre>
+                    </div>
+
+                    <h3>Controller complet avec envoi vers la vue</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - Controller complet basique</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">#[Route('/create', name: 'create', methods: ['GET', 'POST'])]
+public function create(Request $request): Response
+{
+    // Step 1 : Instancier le formulaire avec données vides
+    // Param 1 : Quel est le formulaire
+    // Param 2 : la donnée par défaut dans le formulaire
+    $course = new Course();
+    $form = $this->createForm(CourseType::class, $course);
+
+    //Attention, on note bien que le formulaire est envoyé dans le front
+    return $this->render('course/create.html.twig', [
+        'courseForm' => $form->createView()
+    ]);
+}</code></pre>
+                    </div>
+
+                    <h3>Types de champs courants</h3>
+                    <div class="info-box">
+                        <p><strong>Liste des champs courants :</strong></p>
+                        <ul>
+                            <li><code>Text, TextArea, Email, Password, Integer, Search, Tel, Choice, Entity, Date, File</code></li>
+                        </ul>
+                    </div>
+
+                    <h3>Options communes et essentielles</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - Options de base</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">label, attr, required</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="form-display" class="section">
+                <h2><i class="fas fa-eye"></i> 12. Affichage et rendu</h2>
+                <div class="section-content">
+                    <h3>Affichage d'un formulaire dans Twig - Version simple</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Twig - Affichage simple</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-twig">{% block body %}
+    &lt;h1&gt;Créer un cours&lt;/h1&gt;
+    
+    {# Afficher le formulaire courseForm #}
+    &#123;&#123; form(courseForm) &#125;&#125;
+    
+{% endblock %}</code></pre>
+                    </div>
+
+                    <h3>Affichage décomposé avancé</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Twig - Décomposition avancée</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-twig">&lt;div&gt;
+    &lt;h2&gt;Ajouter un produit&lt;/h2&gt;
+    
+    {# affichage en état de décomposition avancée #}
+    &#123;&#123; form_start(productForm) &#125;&#125;
+    
+    &lt;div class="group"&gt;
+        &#123;&#123; form_label(productForm.name) &#125;&#125;
+        &#123;&#123; form_widget(productForm.name) &#125;&#125;
+        &#123;&#123; form_errors(productForm.name) &#125;&#125;
+    &lt;/div&gt;
+    
+    &lt;div class="group"&gt;
+        &#123;&#123; form_label(productForm.price) &#125;&#125;
+        &#123;&#123; form_widget(productForm.price) &#125;&#125;
+        &#123;&#123; form_errors(productForm.price) &#125;&#125;
+    &lt;/div&gt;
+    
+    &lt;button&gt;Envoyer !&lt;/button&gt;
+    &#123;&#123; form_end(productForm) &#125;&#125;
+&lt;/div&gt;</code></pre>
+                    </div>
+
+                    <h3>Décomposition maniaque (Symfony 5.2+)</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Twig - Contrôle total (SF 5.2+)</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-twig">&lt;div&gt;
+    &lt;h2&gt;Ajouter un produit&lt;/h2&gt;
+    
+    {# décomposition maniaque, nouveau en SF5.2 #}
+    &#123;&#123; form_start(productForm) &#125;&#125;
+    
+    &lt;div class="group"&gt;
+        &lt;label for="&#123;&#123; field_name(productForm.name) &#125;&#125;"&gt;Nom du produit&lt;/label&gt;
+        &lt;input type="text"
+            id="&#123;&#123; field_name(productForm.name) &#125;&#125;"
+            name="&#123;&#123; field_name(productForm.name) &#125;&#125;"
+            value="&#123;&#123; field_value(productForm.name) &#125;&#125;"
+            placeholder="&#123;&#123; field_label(productForm.name) &#125;&#125;"
+            class="form-control"
+        &gt;
+        
+        {% for error in field_errors(productForm.name) %}
+            &lt;div class="error"&gt;&#123;&#123; error &#125;&#125;&lt;/div&gt;
+        {% endfor %}
+    &lt;/div&gt;
+    
+    {# ... #}
+    
+    &lt;button&gt;Envoyer !&lt;/button&gt;
+    &#123;&#123; form_end(productForm) &#125;&#125;
+&lt;/div&gt;</code></pre>
+                    </div>
+
+                    <h3>Personnalisation avec surcharge de formulaire</h3>
+                    <p><strong>Possibilité (à ne pas faire) pour rendre le formulaire plus détaillé :</strong></p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Twig - Exemple détaillé (non recommandé)</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-twig">&#123;&#123; form_start(courseForm) &#125;&#125;
+
+&lt;div class="uk-margin"&gt;
+    &lt;label for="&#123;&#123; field_name(courseForm.name) &#125;&#125;"&gt;Nom du cours&lt;/label&gt;
+    &lt;input type="text"
+        id="&#123;&#123; field_name(courseForm.name) &#125;&#125;"
+        name="&#123;&#123; field_name(courseForm.name) &#125;&#125;"
+        value="&#123;&#123; field_value(courseForm.name) &#125;&#125;"
+        placeholder="&#123;&#123; field_label(courseForm.name) &#125;&#125;"
+        class="uk-input" aria-label="Input"
+    &gt;
+&lt;/div&gt;
+
+&#123;&#123; form_end(courseForm) &#125;&#125;</code></pre>
+                    </div>
+
+                    <h3>Préférer surcharger le formulaire</h3>
+                    
+                    <h4>Section 1 : Fichier template (facultatif)</h4>
+                    <p>Ajouter un framework CSS (ici uikit) :</p>
+                    <div class="info-box">
+                        <p><strong>Étapes pour UIKit :</strong></p>
+                        <ul>
+                            <li>Télécharger le zip du framework : <code>https://getuikit.com/download</code></li>
+                            <li>Dézipper dans : <code>assets/vendor/uikit</code></li>
+                            <li>Ce répertoire contient un répertoire "css" et un répertoire "js"</li>
+                        </ul>
+                    </div>
+
+                    <p>Ajouter dans base.html.twig le lien des CSS :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>HTML - Lien CSS UIKit</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-html">&lt;link rel="stylesheet" href="&#123;&#123; asset('vendor/uikit/css/uikit.min.css') &#125;&#125;"&gt;</code></pre>
+                    </div>
+
+                    <p>Il nous faut un fichier pour surcharger la manière de générer les formulaires partout.</p>
+                    <p><strong>Exemple :</strong> <code>/templates/form/uikit_form_div_layout.html.twig</code></p>
+                    
+                    <div class="warning-box">
+                        <p><strong>Important :</strong> Se baser sur le fichier natif (form_div_layout.html.twig) : 
+                        <code>https://github.com/symfony/symfony/blob/6.4/src/Symfony/Bridge/Twig/Resources/views/Form/form_div_layout.html.twig</code></p>
+                        <p>Télécharger ce fichier, le renommer, et le copier dans "templates/form". Globalement, on remplace ou ajoute des classes CSS en cherchant les bons champs.</p>
+                    </div>
+
+                    <h4>Section 2 : config/packages/twig.yaml</h4>
+                    <p>Ajouter le fichier template du formulaire customisé dans le fichier :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>YAML - Configuration Twig</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-yaml">twig:
+    ...
+    form_themes: ['form/uikit_form_div_layout.html.twig']</code></pre>
+                    </div>
+                    
+                    <div class="info-box">
+                        <p><strong>Important :</strong> Le chemin commence à partir du dossier templates, puisque c'est un fichier Twig.</p>
+                    </div>
+
+                    <h4>Section 3 : Améliorer l'affichage</h4>
+                    <p>Ajouter dans base.html.twig dans la balise main, pour centrer le formulaire :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>HTML - Classe container</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-html">class="uk-container"</code></pre>
+                    </div>
+
+                    <p>Et garder juste dans le fichier .html.twig :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Twig - Template simple</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-twig">{% block body %}
+    &lt;h1&gt;Créer un cours&lt;/h1&gt;
+    
+    {# Afficher le formulaire courseForm #}
+    &#123;&#123; form(courseForm) &#125;&#125;
+    
+{% endblock %}</code></pre>
+                    </div>
+
+                    <h3>Ajouter un bouton submit</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>HTML - Bouton submit</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-html">&lt;button type="submit" class="uk-button uk-button-primary uk-width-1-1 uk-margin-small-bottom"&gt;Envoyer&lt;/button&gt;</code></pre>
+                    </div>
+
+                    <p><strong>Problème :</strong> Le bouton ne fait pas partie du formulaire</p>
+                    <p><strong>Solution :</strong> Inclure le bouton dans le formulaire :</p>
+                    
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Twig - Formulaire avec bouton intégré</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-twig">{% block body %}
+    &lt;h1&gt;Créer un cours&lt;/h1&gt;
+    
+    {# Afficher le formulaire courseForm #}
+    
+    {# Ouvrir le formulaire #}
+    &#123;&#123; form_start(courseForm) &#125;&#125;
+    
+        {# Afficher tous les champs #}
+        &#123;&#123; form_widget(courseForm) &#125;&#125;
+        
+        {# Ajout du bouton #}
+        &lt;button type="submit" class="uk-button uk-button-primary uk-width-1-1 uk-margin-small-bottom"&gt;Envoyer&lt;/button&gt;
+        
+    {# Fermer le formulaire #}
+    &#123;&#123; form_end(courseForm) &#125;&#125;
+    
+{% endblock %}</code></pre>
+                    </div>
+
+                    <h3>JavaScript UIKit requis</h3>
+                    <div class="warning-box">
+                        <p><strong>⚠️ Ne pas oublier d'ajouter le script JS de uikit dans base.html.twig !</strong></p>
+                    </div>
+                    
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>HTML - Scripts UIKit</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-html">&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;{% block title %}Demo{% endblock %}&lt;/title&gt;
+    &lt;link rel="icon" href="&#123;&#123; asset('img/icon.png')&#125;&#125;"&gt;
+    &lt;link rel="stylesheet" href="&#123;&#123; asset('vendor/uikit/css/uikit.min.css') &#125;&#125;"&gt;
+    
+    {% block stylesheets %}{% endblock %}
+    
+    {# UIKIT JS #}
+    &lt;script src="&#123;&#123; asset('vendor/uikit/js/uikit.js') &#125;&#125;"&gt;&lt;/script&gt;
+    &lt;script src="&#123;&#123; asset('vendor/uikit/js/uikit-icons.js') &#125;&#125;"&gt;&lt;/script&gt;
+    {# ./UIKIT JS #}
+    
+    {% block javascripts %}
+        {% block importmap %}&#123;&#123; importmap('app') &#125;&#125;{% endblock %}
+    {% endblock %}
+&lt;/head&gt;</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="form-processing" class="section">
+                <h2><i class="fas fa-cogs"></i> 13. Traitement des données</h2>
+                <div class="section-content">
+                    <h3>Modification du controller pour récupérer les informations saisies</h3>
+                    <p>Injecter les request dans la méthode :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - Injection Request</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">(Request $request)</code></pre>
+                    </div>
+
+                    <h3>Traitement de base du formulaire</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - handleRequest de base</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">$form->handleRequest($request);
+
+if ($form->isSubmitted() && $form->isValid()) {
+    return $this->redirectToRoute('wish_list');
+}</code></pre>
+                    </div>
+
+                    <h3>Controller complet avec traitement</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - Controller avec traitement</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">#[Route('/create', name: 'create', methods: ['GET', 'POST'])]
+public function create(Request $request): Response
+{
+    // Step 1 : Instancier le formulaire avec données vides
+    // Param 1 : Quel est le formulaire
+    // Param 2 : la donnée par défaut dans le formulaire
+    $course = new Course();
+
+    // Attention, on envoie l'adresse mémoire de $course
+    // Cela veut dire que l'objet lié au formulaire dans la memoire de la machine
+    $form = $this->createForm(CourseType::class, $course);
+
+    // PS : ça injecte les données du formulaire saisi dans l'adresse mémoire
+    // de course, remplir l'objet course avec les données saisies
+    // ATTENTION : SI ON A SAISI ET SUBMIT
+    // je récupère les données si saisies
+    $form->handleRequest($request);
+
+    // pour savoir s'il y a eu un submit
+    if ($form->isSubmitted()) {
+        // faire quelque chose avec les données
+        dump("Je suis dans le submit");
+        return $this->redirectToRoute('main_home');
+    }
+
+    //Attention, on note bien que le formulaire est envoyé dans le front
+    return $this->render('course/create.html.twig', [
+        dump("Je ne suis pas dans le submit"),
+        'courseForm' => $form->createView()
+    ]);
+}</code></pre>
+                    </div>
+
+                    <h3>Validation du formulaire</h3>
+                    <p>Ajouter isValid() dans le controller :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - Validation avec isValid()</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">// pour savoir s'il y a eu un submit
+if ($form->isSubmitted() && $form->isValid()) {
+    // faire quelque chose avec les données
+    dump("Je suis dans le submit");
+    return $this->redirectToRoute('main_home');
+}</code></pre>
+                    </div>
+
+                    <h3>Modifier des champs dans le controller non affichés dans le formulaire</h3>
+                    <p>Injecter d'abord "EntityManagerInterface $em" dans les paramètres du controller "create", puis :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - Gestion des champs automatiques</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">// pour savoir s'il y a eu un submit
+if ($form->isSubmitted() && $form->isValid()) {
+
+    // TODO : Insérer l'objet dans la base de données
+    //Prévenir qu'on manipule l'objet Course dans la BDD/ORM
+    $em->persist($course);
+
+    // TODO : Date de création/modification
+
+    // Envoyer dans la BDD
+    $em->flush();
+
+    // TODO : Rediriger sur une page avec message succès
+
+    // return $this->redirectToRoute('main_home');
+}</code></pre>
+                    </div>
+
+                    <h3>Modifier le fichier CourseType</h3>
+                    <p>Enlever "dateCreated" et "dateModified" qui ne seront pas affichés sur le front.</p>
+                    <p><strong>On passe de :</strong></p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - CourseType avant modification</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">public function buildForm(FormBuilderInterface $builder, array $options): void
+{
+    $builder
+        ->add('name')
+        ->add('content')
+        ->add('duration')
+        ->add('published')
+        ->add('dateCreated', null, [
+            'widget' => 'single_text',
+        ])
+        ->add('dateModified', null, [
+            'widget' => 'single_text',
+        ])
+    ;
+}</code></pre>
+                    </div>
+
+                    <p><strong>À :</strong></p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - CourseType après modification</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">public function buildForm(FormBuilderInterface $builder, array $options): void
+{
+    $builder
+        ->add('name')
+        ->add('content')
+        ->add('duration')
+        ->add('published')            
+    ;
+}</code></pre>
+                    </div>
+
+                    <h3>Déplacer la date de création</h3>
+                    <p>Enlever dans la méthode "Demo" du controller :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - À enlever de Demo</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">$course->setDateCreated(new \DateTimeImmutable("now"));</code></pre>
+                    </div>
+
+                    <p>Et la déplacer dans la méthode "Create" :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - Dans la méthode Create</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">// pour savoir s'il y a eu un submit
+if ($form->isSubmitted() && $form->isValid()) {
+
+    // TODO : Insérer l'objet dans la base de données
+
+    // TODO : Date de création/modification
+    $course->setDateCreated(new \DateTimeImmutable("now"));
+
+    //Prévenir qu'on manipule l'objet Course dans la BDD/ORM
+    $em->persist($course);
+
+    // Envoyer dans la BDD
+    $em->flush();
+
+    // TODO : Rediriger sur une page avec message succès
+
+    //return $this->redirectToRoute('main_home');
+}</code></pre>
+                    </div>
+
+                    <h3>Controller complet final</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - Controller final complet</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">#[Route('/create', name: 'create', methods: ['GET', 'POST'])]
+public function create(Request $request, EntityManagerInterface $em): Response
+{
+    $course = new Course();
+    $form = $this->createForm(CourseType::class, $course);
+
+    $form->handleRequest($request);
+
+    if ($form->isSubmitted() && $form->isValid()) {
+        // Date de création
+        $course->setDateCreated(new \DateTimeImmutable("now"));
+
+        // Sauvegarder en base
+        $em->persist($course);
+        $em->flush();
+
+        // Message de succès et redirection (voir section suivante)
+        $this->addFlash("success", "Le cours a été enregistré avec succès !");
+        return $this->redirectToRoute('main_home');
+    }
+
+    return $this->render('course/create.html.twig', [
+        'courseForm' => $form->createView()
+    ]);
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="form-validation" class="section">
+                <h2><i class="fas fa-check-circle"></i> 14. Validation et messages</h2>
+                <div class="section-content">
+                    <h3>Contraintes de validation dans l'entité</h3>
+                    <p>Modifier l'entité pour ajouter des contraintes de validation :</p>
+                    
+                    <p><strong>Ajouter dans les imports :</strong></p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - Import des contraintes</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">use Symfony\Component\Validator\Constraints as Assert;</code></pre>
+                    </div>
+
+                    <p><strong>Puis modifier un attribut ($name dans l'exemple) avec un "Assert" :</strong></p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - Contraintes sur les propriétés</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">#[Assert\Length(min: 6, max: 255)]
+#[ORM\Column(length: 255)]
+private ?string $name = null;</code></pre>
+                    </div>
+
+                    <h3>Messages flash</h3>
+                    
+                    <h4>Étape 1 : Préparer l'affichage du message dans base.html.twig</h4>
+                    <p>À récupérer sur le site uikit :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>HTML - Message UIKit de base</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-html">&lt;div class="uk-alert-success" uk-alert&gt;
+    &lt;a href class="uk-alert-close" uk-close&gt;&lt;/a&gt;
+    &lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+                    </div>
+
+                    <p>Puis coller le code dans base.html.twig :</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>HTML - Dans base.html.twig</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-html">&lt;main class="uk-container"&gt;
+    &lt;div class="uk-alert-success" uk-alert&gt;
+        &lt;a href class="uk-alert-close" uk-close&gt;&lt;/a&gt;
+        &lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.&lt;/p&gt;
+    &lt;/div&gt;
+    {% block body %}{% endblock %}
+&lt;/main&gt;</code></pre>
+                    </div>
+
+                    <h4>Préparer le design et tester le CSS puis afficher le design dynamique du futur message</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Twig - Messages flash dynamiques</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-twig">&lt;main class="uk-container"&gt;
+    {# Pour chaque type de message temporaire (ex: [success, [messages]] #}
+    {% for label, messages in app.flashes %}
+        {# Pour chaque message j'affiche une alert. ex: [Virement effectué, Connecté] #}
+        
+        {% for message in messages %}
+        &lt;div class="uk-alert-&#123;&#123; label &#125;&#125;" uk-alert&gt;
+            &lt;a href class="uk-alert-close" uk-close&gt;&lt;/a&gt;
+            &lt;p&gt;&#123;&#123; message &#125;&#125;&lt;/p&gt;
+        &lt;/div&gt;
+        {% endfor %}
+        
+    {% endfor %}
+    {% block body %}{% endblock %}
+&lt;/main&gt;</code></pre>
+                    </div>
+
+                    <h4>Préparer le message dans le controller</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - Messages flash dans le controller</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">// TODO : Rediriger sur une page avec message succès
+// Envoyer un message de succès
+$this->addFlash("success", "Le cours a été enregistré avec succès ! ");
+// Rediriger sur l'accueil
+return $this->redirectToRoute('main_home');</code></pre>
+                    </div>
+
+                    <h3>Controller final complet avec validation et messages</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - Controller final avec tout</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">#[Route('/create', name: 'create', methods: ['GET', 'POST'])]
+public function create(Request $request, EntityManagerInterface $em): Response
+{
+    $course = new Course();
+    $form = $this->createForm(CourseType::class, $course);
+
+    $form->handleRequest($request);
+
+    if ($form->isSubmitted() && $form->isValid()) {
+        // Date de création/modification
+        $course->setDateCreated(new \DateTimeImmutable("now"));
+
+        // Sauvegarder en base
+        $em->persist($course);
+        $em->flush();
+
+        // Message de succès
+        $this->addFlash("success", "Le cours a été enregistré avec succès !");
+        
+        // Redirection
+        return $this->redirectToRoute('main_home');
+    }
+
+    return $this->render('course/create.html.twig', [
+        'courseForm' => $form->createView()
+    ]);
+}</code></pre>
+                    </div>
+
+                    <h3>Types de messages flash</h3>
+                    <div class="info-box">
+                        <p><strong>Types courants :</strong></p>
+                        <ul>
+                            <li><code>success</code> - Opération réussie</li>
+                            <li><code>error</code> - Erreur</li>
+                            <li><code>warning</code> - Avertissement</li>
+                            <li><code>info</code> - Information</li>
+                        </ul>
+                    </div>
+
+                    <div class="warning-box">
+                        <p><strong>Important :</strong> Le message temporaire reste en mémoire pendant 2 redirections.</p>
+                    </div>
+
+                    <h3>Contraintes de validation avancées</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - Contraintes avancées</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">#[Assert\NotBlank(message: "Le nom est obligatoire")]
+#[Assert\Length(
+    min: 3,
+    max: 255,
+    minMessage: "Le nom doit contenir au moins {{ limit }} caractères",
+    maxMessage: "Le nom ne peut pas dépasser {{ limit }} caractères"
+)]
+private ?string $name = null;
+
+#[Assert\Email(message: "L'adresse email n'est pas valide")]
+private ?string $email = null;
+
+#[Assert\Range(
+    min: 1,
+    max: 100,
+    notInRangeMessage: "La durée doit être entre {{ min }} et {{ max }} heures"
+)]
+private ?int $duration = null;</code></pre>
+                    </div>
+
+                    <h3>Exemples d'utilisation dans le controller</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>PHP - Exemple d'entité complète avec contraintes</span>
+                            <button class="copy-btn" onclick="copyCode(this)"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <pre class="line-numbers"><code class="language-php">class ProductController extends AbstractController
+{
+    /**
+    * @Route("/produit/nouveau", name="product_create")
+    */
+    public function create(): Response
+    {
+        $product = new Product();
+        $productForm = $this->createForm(ProductType::class, $product);
+        return $this->render("product/create.html.twig", [
+            "productForm" => $productForm->createView()
+        ]);
+    }
+}</code></pre>
+                    </div>
+
+                    <h3>Résumé complet des formulaires</h3>
+                    <div class="info-box">
+                        <p><strong>Processus complet :</strong></p>
+                        <ul>
+                            <li><strong>Définir la classe</strong> avec make:form</li>
+                            <li><strong>Dans un controller :</strong> Créer instance d'entité + instance de formulaire</li>
+                            <li><strong>Passer le formulaire à Twig</strong></li>
+                            <li><strong>Déclencher l'affichage dans Twig</strong></li>
+                            <li><strong>Traiter avec handleRequest()</strong></li>
+                            <li><strong>Valider avec isValid()</strong></li>
+                            <li><strong>Persister et rediriger avec message</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 - Cours Symfony - Guide pratique</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+</body>
+</html>
